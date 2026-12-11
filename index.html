@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Defender | Защита</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #111;
+            border: 1px solid #00ff41;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        h1 {
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px #00ff41;
+        }
+        p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        input, textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid #333;
+            color: #00ff41;
+            padding: 12px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            font-family: inherit;
+            outline: none;
+        }
+        input:focus, textarea:focus {
+            border-color: #00ff41;
+        }
+        button {
+            width: 100%;
+            background: #00ff41;
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #00cc33;
+            box-shadow: 0 0 10px #00ff41;
+        }
+        .price {
+            color: #ff3333;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Defender Service</h1>
+    <p>Профессиональная защита от скама, взломов и доксинга. Работаем быстро и анонимно.</p>
+    
+    <div class="price">Услуги от 500 руб.</div>
+
+    <input type="text" id="tg_nick" placeholder="Ваш Telegram (@username)">
+    <textarea id="problem" rows="4" placeholder="Опишите проблему (кого защищаем, от кого)"></textarea>
+    <button onclick="sendOrder()">Отправить заявку</button>
+</div>
+
+<script>
+    const TOKEN = "9141064677:AAE5vFFgnK_Y4pWtzXQiNz9gwIXH7d2MCw0"; 
+    const CHAT_ID = "8906087082";
+
+    function sendOrder() {
+        const nick = document.getElementById("tg_nick").value;
+        const problem = document.getElementById("problem").value;
+
+        if(!nick || !problem) {
+            alert("Заполните все поля!");
+            return;
+        }
+
+        const message = `🛡 Новая заявка Defender!\n\n👤 Ник: ${nick}\n📝 Проблема: ${problem}`;
+
+        fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+        }).then(() => {
+            alert("Заявка отправлена! Я свяжусь с вами в Telegram.");
+            document.getElementById("tg_nick").value = "";
+            document.getElementById("problem").value = "";
+        }).catch(() => {
+            alert("Ошибка отправки. Попробуйте позже.");
+        });
+    }
+</script>
+
+</body>
+</html>
